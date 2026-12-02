@@ -9,7 +9,7 @@ namespace SplatoonWeaponKitMaker
         // fields
         protected float directDamage;
         protected float maxRange;
-        protected float inkMaxComsumption;
+        protected float inkMaxConsumption;
         protected int paintPerFullShot;
         protected float maxFireRate;
         protected int projectilesPerShot;
@@ -19,7 +19,7 @@ namespace SplatoonWeaponKitMaker
         {
             directDamage = DD;
             maxRange = maxrange;
-            inkMaxComsumption = maxInk;
+            inkMaxConsumption = maxInk;
             paintPerFullShot = paintperfullshot;
             maxFireRate = maxfirerate;
             projectilesPerShot = projectilespershot;
