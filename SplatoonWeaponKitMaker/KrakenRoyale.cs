@@ -14,8 +14,8 @@ namespace SplatoonWeaponKitMaker
         protected double chargeAttackDistance;
 
         //constructor
-        public KrakenRoyale(string desc, double duration, bool canswimwith, bool isinvincible, double jumpdamage, double chargedamage, double swimspeed, double chargetime, double chargespeed, double chargedistance)
-            : base(desc, duration, canswimwith, isinvincible)
+        public KrakenRoyale(string name, string desc, double duration, bool canswimwith, bool isinvincible, double jumpdamage, double chargedamage, double swimspeed, double chargetime, double chargespeed, double chargedistance)
+            : base(name, desc, duration, canswimwith, isinvincible)
         {
             jumpAttackDamage = jumpdamage;
             chargeAttackDamage = chargedamage;

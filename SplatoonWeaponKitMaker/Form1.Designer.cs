@@ -28,165 +28,200 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
-            comboBox1 = new ComboBox();
-            pictureBox2 = new PictureBox();
-            pictureBox1 = new PictureBox();
-            pictureBox3 = new PictureBox();
-            comboBox2 = new ComboBox();
-            comboBox3 = new ComboBox();
-            comboBox4 = new ComboBox();
-            textBox1 = new TextBox();
-            textBox2 = new TextBox();
-            textBox3 = new TextBox();
-            button1 = new Button();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
+            KitNameLabel = new Label();
+            WeaponClassBox = new ComboBox();
+            SubWeaponPictureBox = new PictureBox();
+            MainWeaponPictureBox = new PictureBox();
+            SpecialWeaponPictureBox = new PictureBox();
+            WeaponSelectBox = new ComboBox();
+            SubWeaponSelectionBox = new ComboBox();
+            SpecialWeaponSelectionBox = new ComboBox();
+            MainWeaponStatBox = new TextBox();
+            SubWeaponStatBox = new TextBox();
+            SpecialWeaponStatBox = new TextBox();
+            CreateButton = new Button();
+            KitNameTextBox = new TextBox();
+            PointsPerSpecialLabel = new Label();
+            PointsPerSpecialBox = new TextBox();
+            ((System.ComponentModel.ISupportInitialize)SubWeaponPictureBox).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)MainWeaponPictureBox).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)SpecialWeaponPictureBox).BeginInit();
             SuspendLayout();
             // 
-            // label1
+            // KitNameLabel
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 15F);
-            label1.Location = new Point(27, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(269, 28);
-            label1.TabIndex = 0;
-            label1.Text = "Splatoon Weapon Kit Creator";
-            label1.Click += this.label1_Click;
+            KitNameLabel.AutoSize = true;
+            KitNameLabel.Font = new Font("Segoe UI", 15F);
+            KitNameLabel.Location = new Point(12, 18);
+            KitNameLabel.Name = "KitNameLabel";
+            KitNameLabel.Size = new Size(180, 28);
+            KitNameLabel.TabIndex = 0;
+            KitNameLabel.Text = "Weapon Kit Name: ";
             // 
-            // comboBox1
+            // WeaponClassBox
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(70, 222);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(178, 23);
-            comboBox1.TabIndex = 1;
-            comboBox1.SelectedIndexChanged += this.comboBox1_SelectedIndexChanged;
+            WeaponClassBox.FormattingEnabled = true;
+            WeaponClassBox.Location = new Point(70, 222);
+            WeaponClassBox.Name = "WeaponClassBox";
+            WeaponClassBox.Size = new Size(178, 23);
+            WeaponClassBox.TabIndex = 1;
+            WeaponClassBox.SelectedIndexChanged += WeaponClassBox_SelectedIndexChanged;
             // 
-            // pictureBox2
+            // SubWeaponPictureBox
             // 
-            pictureBox2.Location = new Point(292, 65);
-            pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(178, 151);
-            pictureBox2.TabIndex = 3;
-            pictureBox2.TabStop = false;
+            SubWeaponPictureBox.Location = new Point(292, 65);
+            SubWeaponPictureBox.Name = "SubWeaponPictureBox";
+            SubWeaponPictureBox.Size = new Size(178, 151);
+            SubWeaponPictureBox.TabIndex = 3;
+            SubWeaponPictureBox.TabStop = false;
+        
             // 
-            // pictureBox1
+            // MainWeaponPictureBox
             // 
-            pictureBox1.Location = new Point(70, 65);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(178, 151);
-            pictureBox1.TabIndex = 4;
-            pictureBox1.TabStop = false;
+            MainWeaponPictureBox.Location = new Point(70, 65);
+            MainWeaponPictureBox.Name = "MainWeaponPictureBox";
+            MainWeaponPictureBox.Size = new Size(178, 151);
+            MainWeaponPictureBox.TabIndex = 4;
+            MainWeaponPictureBox.TabStop = false;
             // 
-            // pictureBox3
+            // SpecialWeaponPictureBox
             // 
-            pictureBox3.Location = new Point(511, 65);
-            pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(178, 151);
-            pictureBox3.TabIndex = 5;
-            pictureBox3.TabStop = false;
+            SpecialWeaponPictureBox.Location = new Point(511, 65);
+            SpecialWeaponPictureBox.Name = "SpecialWeaponPictureBox";
+            SpecialWeaponPictureBox.Size = new Size(178, 151);
+            SpecialWeaponPictureBox.TabIndex = 5;
+            SpecialWeaponPictureBox.TabStop = false;
             // 
-            // comboBox2
+            // WeaponSelectBox
             // 
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(70, 251);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(178, 23);
-            comboBox2.TabIndex = 6;
+            WeaponSelectBox.FormattingEnabled = true;
+            WeaponSelectBox.Location = new Point(70, 251);
+            WeaponSelectBox.Name = "WeaponSelectBox";
+            WeaponSelectBox.Size = new Size(178, 23);
+            WeaponSelectBox.TabIndex = 6;
             // 
-            // comboBox3
+            // SubWeaponSelectionBox
             // 
-            comboBox3.FormattingEnabled = true;
-            comboBox3.Location = new Point(292, 222);
-            comboBox3.Name = "comboBox3";
-            comboBox3.Size = new Size(178, 23);
-            comboBox3.TabIndex = 7;
+            SubWeaponSelectionBox.FormattingEnabled = true;
+            SubWeaponSelectionBox.Location = new Point(292, 222);
+            SubWeaponSelectionBox.Name = "SubWeaponSelectionBox";
+            SubWeaponSelectionBox.Size = new Size(178, 23);
+            SubWeaponSelectionBox.TabIndex = 7;
             // 
-            // comboBox4
+            // SpecialWeaponSelectionBox
             // 
-            comboBox4.FormattingEnabled = true;
-            comboBox4.Location = new Point(511, 222);
-            comboBox4.Name = "comboBox4";
-            comboBox4.Size = new Size(178, 23);
-            comboBox4.TabIndex = 8;
+            SpecialWeaponSelectionBox.FormattingEnabled = true;
+            SpecialWeaponSelectionBox.Location = new Point(511, 222);
+            SpecialWeaponSelectionBox.Name = "SpecialWeaponSelectionBox";
+            SpecialWeaponSelectionBox.Size = new Size(178, 23);
+            SpecialWeaponSelectionBox.TabIndex = 8;
             // 
-            // textBox1
+            // MainWeaponStatBox
             // 
-            textBox1.Location = new Point(70, 292);
-            textBox1.Multiline = true;
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(176, 132);
-            textBox1.TabIndex = 9;
+            MainWeaponStatBox.Location = new Point(70, 292);
+            MainWeaponStatBox.Multiline = true;
+            MainWeaponStatBox.Name = "MainWeaponStatBox";
+            MainWeaponStatBox.Size = new Size(176, 132);
+            MainWeaponStatBox.TabIndex = 9;
             // 
-            // textBox2
+            // SubWeaponStatBox
             // 
-            textBox2.Location = new Point(294, 292);
-            textBox2.Multiline = true;
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(176, 132);
-            textBox2.TabIndex = 10;
+            SubWeaponStatBox.Location = new Point(294, 292);
+            SubWeaponStatBox.Multiline = true;
+            SubWeaponStatBox.Name = "SubWeaponStatBox";
+            SubWeaponStatBox.Size = new Size(176, 132);
+            SubWeaponStatBox.TabIndex = 10;
             // 
-            // textBox3
+            // SpecialWeaponStatBox
             // 
-            textBox3.Location = new Point(511, 292);
-            textBox3.Multiline = true;
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(176, 132);
-            textBox3.TabIndex = 11;
+            SpecialWeaponStatBox.Location = new Point(511, 292);
+            SpecialWeaponStatBox.Multiline = true;
+            SpecialWeaponStatBox.Name = "SpecialWeaponStatBox";
+            SpecialWeaponStatBox.Size = new Size(176, 132);
+            SpecialWeaponStatBox.TabIndex = 11;
             // 
-            // button1
+            // CreateButton
             // 
-            button1.Font = new Font("Segoe UI", 15F);
-            button1.Location = new Point(727, 132);
-            button1.Name = "button1";
-            button1.Size = new Size(37, 200);
-            button1.TabIndex = 12;
-            button1.Text = "CREATE";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            CreateButton.Font = new Font("Segoe UI", 15F);
+            CreateButton.Location = new Point(727, 132);
+            CreateButton.Name = "CreateButton";
+            CreateButton.Size = new Size(37, 200);
+            CreateButton.TabIndex = 12;
+            CreateButton.Text = "CREATE";
+            CreateButton.UseVisualStyleBackColor = true;
+            CreateButton.Click += CreateButton_Click;
+            // 
+            // KitNameTextBox
+            // 
+            KitNameTextBox.Location = new Point(188, 23);
+            KitNameTextBox.Name = "KitNameTextBox";
+            KitNameTextBox.Size = new Size(183, 23);
+            KitNameTextBox.TabIndex = 13;
+            // 
+            // PointsPerSpecialLabel
+            // 
+            PointsPerSpecialLabel.AutoSize = true;
+            PointsPerSpecialLabel.Font = new Font("Segoe UI", 15F);
+            PointsPerSpecialLabel.Location = new Point(432, 18);
+            PointsPerSpecialLabel.Name = "PointsPerSpecialLabel";
+            PointsPerSpecialLabel.Size = new Size(173, 28);
+            PointsPerSpecialLabel.TabIndex = 14;
+            PointsPerSpecialLabel.Text = "Points Per Special: ";
+         
+            // 
+            // PointsPerSpecialBox
+            // 
+            PointsPerSpecialBox.Location = new Point(602, 23);
+            PointsPerSpecialBox.Name = "PointsPerSpecialBox";
+            PointsPerSpecialBox.Size = new Size(120, 23);
+            PointsPerSpecialBox.TabIndex = 15;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(button1);
-            Controls.Add(textBox3);
-            Controls.Add(textBox2);
-            Controls.Add(textBox1);
-            Controls.Add(comboBox4);
-            Controls.Add(comboBox3);
-            Controls.Add(comboBox2);
-            Controls.Add(pictureBox3);
-            Controls.Add(pictureBox1);
-            Controls.Add(pictureBox2);
-            Controls.Add(comboBox1);
-            Controls.Add(label1);
+            Controls.Add(PointsPerSpecialBox);
+            Controls.Add(PointsPerSpecialLabel);
+            Controls.Add(KitNameTextBox);
+            Controls.Add(CreateButton);
+            Controls.Add(SpecialWeaponStatBox);
+            Controls.Add(SubWeaponStatBox);
+            Controls.Add(MainWeaponStatBox);
+            Controls.Add(SpecialWeaponSelectionBox);
+            Controls.Add(SubWeaponSelectionBox);
+            Controls.Add(WeaponSelectBox);
+            Controls.Add(SpecialWeaponPictureBox);
+            Controls.Add(MainWeaponPictureBox);
+            Controls.Add(SubWeaponPictureBox);
+            Controls.Add(WeaponClassBox);
+            Controls.Add(KitNameLabel);
             Name = "Form1";
-            Text = "Form1";
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
+            Text = "Splatoon Weapon Kit Maker";
+            Load += Form1_Load;
+            ((System.ComponentModel.ISupportInitialize)SubWeaponPictureBox).EndInit();
+            ((System.ComponentModel.ISupportInitialize)MainWeaponPictureBox).EndInit();
+            ((System.ComponentModel.ISupportInitialize)SpecialWeaponPictureBox).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Label label1;
-        private ComboBox comboBox1;
-        private PictureBox pictureBox2;
-        private PictureBox pictureBox1;
-        private PictureBox pictureBox3;
-        private ComboBox comboBox2;
-        private ComboBox comboBox3;
-        private ComboBox comboBox4;
-        private TextBox textBox1;
-        private TextBox textBox2;
-        private TextBox textBox3;
-        private Button button1;
+        private Label KitNameLabel;
+        private ComboBox WeaponClassBox;
+        private PictureBox SubWeaponPictureBox;
+        private PictureBox MainWeaponPictureBox;
+        private PictureBox SpecialWeaponPictureBox;
+        private ComboBox WeaponSelectBox;
+        private ComboBox SubWeaponSelectionBox;
+        private ComboBox SpecialWeaponSelectionBox;
+        private TextBox MainWeaponStatBox;
+        private TextBox SubWeaponStatBox;
+        private TextBox SpecialWeaponStatBox;
+        private Button CreateButton;
+        private TextBox KitNameTextBox;
+        private Label PointsPerSpecialLabel;
+        private TextBox PointsPerSpecialBox;
     }
 }

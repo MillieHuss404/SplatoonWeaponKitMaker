@@ -57,9 +57,23 @@ namespace SplatoonWeaponKitMaker
             return explodeTTK;
         }
 
-        public void PrintStats()
+        public override string PrintStats()
         {
-            // implement with windows form;
+            return $"Name: {weaponName}{Environment.NewLine}" +
+                $"Direct Damage: {directDamage}{Environment.NewLine}" +
+                $"Max Range: {maxRange} Units{Environment.NewLine}" +
+                $"Ink Consumed Per Shot: {inkMaxConsumption}%{Environment.NewLine}" +
+                $"Shots Per Ink Tank: {CalculateMaxInk} {Environment.NewLine}" +
+                $"Paint Per Shot: {paintPerFullShot}p{Environment.NewLine}" +
+                $"Fire Rate: {maxFireRate} second(s){Environment.NewLine}" +
+                $"Explosion Radius: {explosionRadius} Units {Environment.NewLine}" +
+                $"Maximum Explosion Damage: {maxExplodeDamage} {Environment.NewLine}" +
+                $"Minimum Explosion Damage: {minimumExplodeDamage} {Environment.NewLine}" +
+                $"Jump Spread: {jumpSpread} degrees {Environment.NewLine}" +
+                $"Time to Kill with Directs: {DirectTTK} second(s) {Environment.NewLine}" +
+                $"Time to Kill with Explosions: {ExplodeTTK} second(s)";
+
+
         }
     }
 }

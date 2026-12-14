@@ -4,8 +4,9 @@ using System.Text;
 
 namespace SplatoonWeaponKitMaker
 {
-    internal abstract class SubWeapon
+    public abstract class SubWeapon
     {
+        public string Name;
         protected string Description;
         protected double inkConsupmtion;
         protected double throwRange;
@@ -13,14 +14,20 @@ namespace SplatoonWeaponKitMaker
         protected bool sticksToSurface;
         protected bool activateOnCollision;
 
-        public SubWeapon(string desc, double inkconsume, double throwrange, int maxink, bool surfacestick, bool collision)
+        public SubWeapon(string name, string desc, double inkconsume, double throwrange, int maxink, bool surfacestick, bool collision)
         {
+            Name = name;
             Description = desc;
             inkConsupmtion = inkconsume;
             throwRange = throwrange;
             maxInk = maxink;
             sticksToSurface = surfacestick;
             activateOnCollision = collision;
+        }
+
+        public virtual string PrintStats()
+        {
+            return $"Name: {Name}{Environment.NewLine}";
         }
     }
 

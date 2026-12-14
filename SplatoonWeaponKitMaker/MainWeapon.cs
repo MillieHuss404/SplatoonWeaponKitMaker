@@ -7,7 +7,7 @@ namespace SplatoonWeaponKitMaker
     public abstract class MainWeapon
     {
         // fields
-        protected string weaponName;
+        public string weaponName;
         protected double directDamage;
         protected double maxRange;
         protected double inkMaxConsumption;
@@ -25,6 +25,11 @@ namespace SplatoonWeaponKitMaker
             paintPerFullShot = paintperfullshot;
             maxFireRate = maxfirerate;
             projectilesPerShot = projectilespershot;
+        }
+
+        public virtual string PrintStats()
+        {
+            return $"Name: {weaponName}{Environment.NewLine}";
         }
     }
 }

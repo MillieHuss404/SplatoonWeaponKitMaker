@@ -11,8 +11,8 @@ namespace SplatoonWeaponKitMaker
         protected double locateTimer;
 
         //constructor
-        public PointSensor(string desc, double inkconsume, double throwrange, int maxink, bool surfacestick, bool collision, double activationradius, double bomblingertimer, double locatetimer)
-            : base(desc, inkconsume, throwrange, maxink, surfacestick, collision)
+        public PointSensor(string name, string desc, double inkconsume, double throwrange, int maxink, bool surfacestick, bool collision, double activationradius, double bomblingertimer, double locatetimer)
+            : base(name, desc, inkconsume, throwrange, maxink, surfacestick, collision)
         {
             activationRadius = activationradius;
             bombLingerTime = bomblingertimer;

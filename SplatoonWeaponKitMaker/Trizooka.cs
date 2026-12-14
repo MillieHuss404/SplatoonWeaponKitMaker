@@ -15,8 +15,8 @@ namespace SplatoonWeaponKitMaker
         protected int projectilesPerShot;
         protected int inkPerExplosion;
 
-        public Trizooka(string desc, double duration, bool canswimwith, bool isinvincible, int amountofshots, double directdamage, double innerexplosiondamage, double innerexplosionradius, double outerdamage,  double outerradius, int projectilespershot, int inkperexplosion)
-            : base(desc, duration, canswimwith, isinvincible)
+        public Trizooka(string name, string desc, double duration, bool canswimwith, bool isinvincible, int amountofshots, double directdamage, double innerexplosiondamage, double innerexplosionradius, double outerdamage,  double outerradius, int projectilespershot, int inkperexplosion)
+            : base(name, desc, duration, canswimwith, isinvincible)
         {
             amountOfShots = amountofshots;
             directDamage = directdamage;
