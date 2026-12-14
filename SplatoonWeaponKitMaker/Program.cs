@@ -23,7 +23,17 @@ namespace SplatoonWeaponKitMaker
             Charger Squiffer = new Charger("Squiffer", 140, 18.25, 10.5, 23, 0.1333, 1, 1.8667, 10.75, 8, 40, false, 1.25, 0.75, true);
             Charger Bamboozler14 = new Charger("Bamboozler 14", 85, 20.75, 7, 16, 0.1333, 1, 2.8, 20.75, 8, 35, false, 0, 0.3333, false);
 
+            SplatBomb Splat_Bomb = new SplatBomb("Splat Bomb is lethal bomb that lands on the ground and explodes 1 second later.", 70, 20, 21, false, false, 1, 3.6, 180, 7, 30);
+            PointSensor Point_Sensor = new PointSensor("Point Sennsor is a thrown device that produces an area of effect on impact that marks opponents.", 45, 25, 0, true, false, 6.25, 2.5, 8);
+            Sprinkler Sprinkler1 = new Sprinkler("Sprinkler is can be thrown and attached to any surface. It sprays ink in a circular ring around itself until destroyed.", 60, 20, 4, true, false, 0.0667, 1, 7.5, 120);
 
+            Trizooka Trizooka1 = new Trizooka("Trizooka is a temporarily summoned weapon that fires 3 powerful arching ink blasts.", 5.5, true, false, 3, 220, 53, 2.5, 35, 4, 3, 16);
+            KrakenRoyale Kraken_Royale = new KrakenRoyale("Kraken Royale transforms the user into a nearly invincible giant squid/octopus that is capable of jump and charge attacks.", 8, true, true, 60, 120, 11.52, 0.5833, 22.29, 13);
+            BigBubbler Big_Bubbler = new BigBubbler("Big Bubbler is a deployable spherical barrier that blocks incoming enemy attacks and allows teammates to Super Jump too it.", 16.68, false, false, 7.5, 1536, 1, 0.64);
+
+            WeaponKit ClassicSquiffer = new WeaponKit("Classic Squiffer", Squiffer, Point_Sensor, Big_Bubbler, 190);
+            WeaponKit CustomRangeBlaster = new WeaponKit("Custom Range Blaster", RangeBlaster, Splat_Bomb, Kraken_Royale, 210);
+            WeaponKit VanillaClashBlaster = new WeaponKit("Vanilla Clash Blaster", ClashBlaster, Splat_Bomb, Trizooka1, 180);
 
 
             // To customize application configuration such as set high DPI settings or default font,

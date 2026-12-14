@@ -9,15 +9,17 @@ namespace SplatoonWeaponKitMaker
         protected double shieldSize;
         protected double shieldHealth;
         protected double emitterDamageMultiplier;
+        protected double bubbleDamageMultiplier;
 
         //constructor
 
-        public BigBubbler(string desc, double duration, bool canswimwith, bool isinvincible, double shieldsize, double shieldhealth, double emitterdamage)
+        public BigBubbler(string desc, double duration, bool canswimwith, bool isinvincible, double shieldsize, double shieldhealth, double emitterdamage, double bubbledamage)
             : base(desc, duration, canswimwith, isinvincible)
         {
             shieldSize = shieldsize;
             shieldHealth = shieldhealth;
             emitterDamageMultiplier = emitterdamage;
+            bubbleDamageMultiplier = bubbledamage;
         }
 
         public void PrintStats()
