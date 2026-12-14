@@ -8,10 +8,30 @@ namespace SplatoonWeaponKitMaker
         [STAThread]
         static void Main()
         {
+            Shooter Splattershot = new Shooter("Splattershot", 36, 11.56, 0.92, 4, .1, 1, 18, 4.86, 11.66, false, 0);
+            Shooter Gal96 = new Shooter(".96 Gal", 62, 16, 2.3, 7, .2, 1, 35, 4, 11.3511, false, 0);
+            Shooter H3Nozzlenose = new Shooter("H-3 Nozzlenose", 45, 15.09, 6.24, 21, .0833, 3, 22.5, 1, 1, true, .3333);
+            Shooter Aerospray = new Shooter("Aerospray", 24, 10.19, .5, 4, 0.0666, 1, 12, 12.63, 15.54, false, 0);
+
+            Blaster Blaster1 = new Blaster("Blaster", 125, 10.14, 10, 14, 0.8333, 1, 3.385, 50, 10, 70);
+            Blaster RangeBlaster = new Blaster("Range Blaster", 125, 13.61, 11, 16, 1, 1, 3.335, 50, 8, 70);
+            Blaster ClashBlaster = new Blaster("Clash Blaster", 60, 9.14, 4, 8, 0.3333, 1, 4.085, 30, 7, 30);
+            Blaster RapidBlasterPro = new Blaster("Rapid Blaster Pro", 85, 17.61, 9.12, 15, 0.6667, 1, 3.325, 35, 8, 35);
+
+            Charger SplatCharger = new Charger("Splat Charger", 160, 25.75, 18, 22, 0.1333, 1, 2.25, 10.75, 6, 40, false, 1.25, 1, false);
+            Charger Eliter4KScope = new Charger("E-Liter 4k Scope", 180, 32.76, 25, 33, 0.1333, 1, 2.25, 10.75, 8, 40, true, 0, 1.53, false);
+            Charger Squiffer = new Charger("Squiffer", 140, 18.25, 10.5, 23, 0.1333, 1, 1.8667, 10.75, 8, 40, false, 1.25, 0.75, true);
+            Charger Bamboozler14 = new Charger("Bamboozler 14", 85, 20.75, 7, 16, 0.1333, 1, 2.8, 20.75, 8, 35, false, 0, 0.3333, false);
+
+
+
+
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
             Application.Run(new Form1());
+
+
         }
     }
 }

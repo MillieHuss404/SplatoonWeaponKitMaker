@@ -7,15 +7,15 @@ namespace SplatoonWeaponKitMaker
     public class Shooter : MainWeapon
     {
         // fields
-        protected float minimumFallOffDamage;
-        protected float shotSpread;
-        protected float jumpSpread;
+        protected double minimumFallOffDamage;
+        protected double shotSpread;
+        protected double jumpSpread;
         protected bool burstFire;
-        protected float timeBetweenBurst;
+        protected double timeBetweenBurst;
 
         //constructor
-        public Shooter(float DD, float maxrange, float maxInk, int paintperfullshot, float maxfirerate, int projectilespershot, float minDamage, float shotspread, float jumpspread, bool burstfire, float timebetweenburst)
-            : base(DD, maxrange, maxInk, paintperfullshot, maxfirerate, projectilespershot)
+        public Shooter(string weaponname, double DD, double maxrange, double maxInk, int paintperfullshot, double maxfirerate, int projectilespershot, double minDamage, double shotspread, double jumpspread, bool burstfire, double timebetweenburst)
+            : base(weaponname, DD, maxrange, maxInk, paintperfullshot, maxfirerate, projectilespershot)
         {
             minimumFallOffDamage = minDamage;
             shotSpread = shotspread;
@@ -28,18 +28,18 @@ namespace SplatoonWeaponKitMaker
 
         public int CalculateMaxInk()
         {
-            float totalshots;
+            double totalshots;
             int totalshotsint;
             totalshots = 100 / inkMaxConsumption;
             totalshotsint = (int)totalshots;
             return totalshotsint;
         }
 
-        public float MinimumTTK()
+        public double MinimumTTK()
         {
             if (burstFire == false)
             {
-                float minTTK, shotstokill;
+                double minTTK, shotstokill;
                 int shotstokillint;
                 shotstokill = 100 / minimumFallOffDamage;
                 shotstokillint = (int)shotstokill + 1;
@@ -48,7 +48,7 @@ namespace SplatoonWeaponKitMaker
             }
             else
             {
-                float minTTK, shotstokill, burstdamage;
+                double minTTK, shotstokill, burstdamage;
                 int shotstokillint;
                 burstdamage = projectilesPerShot * minimumFallOffDamage;
                 shotstokill = 100 / burstdamage;
@@ -57,11 +57,11 @@ namespace SplatoonWeaponKitMaker
                 return minTTK;
             }
         }
-        public float MaximumTTK()
+        public double MaximumTTK()
         {
             if (burstFire == false)
             {
-                float maxTTK, shotstokill;
+                double maxTTK, shotstokill;
                 int shotstokillint;
                 shotstokill = 100 / directDamage;
                 shotstokillint = (int)shotstokill + 1;
@@ -70,7 +70,7 @@ namespace SplatoonWeaponKitMaker
             }
             else
             {
-                float maxTTK, shotstokill, burstdamage;
+                double maxTTK, shotstokill, burstdamage;
                 int shotstokillint;
                 burstdamage = projectilesPerShot * directDamage;
                 shotstokill = 100 / burstdamage;

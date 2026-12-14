@@ -7,18 +7,18 @@ namespace SplatoonWeaponKitMaker
     internal class Charger : MainWeapon
     {
         //fields
-        protected float minInkConsumption;
-        protected float minRange;
+        protected double minInkConsumption;
+        protected double minRange;
         protected int paintPerTapShot;
-        protected float minimumDamage;
+        protected double minimumDamage;
         protected bool hasScope;
-        protected float chargeHoldTime;
-        protected float chargeTime;
+        protected double chargeHoldTime;
+        protected double chargeTime;
         protected bool chargeInAir;
 
         //constructor
-        public Charger(float DD, float maxrange, float maxInk, int paintperfullshot, float maxfirerate, int projectilespershot, float minink, float minrange, int tappaint, float mindamage, bool hasscope, float chargeholdtime, float chargetime, bool chargeinair)
-            : base(DD, maxrange, maxInk, paintperfullshot, maxfirerate, projectilespershot)
+        public Charger(string weaponname, double DD, double maxrange, double maxInk, int paintperfullshot, double maxfirerate, int projectilespershot, double minink, double minrange, int tappaint, double mindamage, bool hasscope, double chargeholdtime, double chargetime, bool chargeinair)
+            : base(weaponname, DD, maxrange, maxInk, paintperfullshot, maxfirerate, projectilespershot)
         {
             minInkConsumption = minink;
             minRange = minrange;
@@ -33,7 +33,7 @@ namespace SplatoonWeaponKitMaker
         //methods
         public int CalculateMaxInk()
         {
-            float totalshots;
+            double totalshots;
             int totalshotsint;
             totalshots = 100 / inkMaxConsumption;
             totalshotsint = (int)totalshots;
@@ -42,23 +42,23 @@ namespace SplatoonWeaponKitMaker
 
         public int CalculateMinInk()
         {
-            float totalshots;
+            double totalshots;
             int totalshotsint;
             totalshots = 100 / minInkConsumption;
             totalshotsint = (int)totalshots;
             return totalshotsint;
         }
 
-        public float MinimumTTK()
+        public double MinimumTTK()
         {
-            float minTTK, shotstokill;
+            double minTTK, shotstokill;
             int shotstokillint;
             shotstokill = 100 / minimumDamage;
             shotstokillint = (int)shotstokill + 1;
             minTTK = shotstokillint * maxFireRate;
             return minTTK;
         }
-         public float MaximumTTKCharged()
+         public double MaximumTTKCharged()
         {
             if(directDamage >= 100)
             {
@@ -66,7 +66,7 @@ namespace SplatoonWeaponKitMaker
             }
             else
             {
-                float directTTK, shotstokill;
+                double directTTK, shotstokill;
                 int shotstokillint;
                 shotstokill = 100 / directDamage;
                 shotstokillint = (int)shotstokill + 1;
@@ -74,7 +74,7 @@ namespace SplatoonWeaponKitMaker
                 return directTTK;
             }
         }
-        public float MaximumTTKNotCharged()
+        public double MaximumTTKNotCharged()
         {
             if (directDamage >= 100)
             {
@@ -82,7 +82,7 @@ namespace SplatoonWeaponKitMaker
             }
             else
             {
-                float directTTK, shotstokill;
+                double directTTK, shotstokill;
                 int shotstokillint;
                 shotstokill = 100 / directDamage;
                 shotstokillint = (int)shotstokill + 1;

@@ -7,14 +7,14 @@ namespace SplatoonWeaponKitMaker
     internal class Blaster : MainWeapon
     {
         //fields
-        protected float explosionRadius;
-        protected float minimumExplodeDamage;
-        protected float maxExplodeDamage;
-        protected float jumpSpread;
+        protected double explosionRadius;
+        protected double minimumExplodeDamage;
+        protected double maxExplodeDamage;
+        protected double jumpSpread;
 
         //constructor
-        public Blaster(float DD, float maxrange, float maxInk, int paintperfullshot, float maxfirerate, int projectilespershot, float exploderadius, float minexplode, float jumpspread, float maxexplode)
-            : base(DD, maxrange, maxInk, paintperfullshot, maxfirerate, projectilespershot)
+        public Blaster(string weaponname, double DD, double maxrange, double maxInk, int paintperfullshot, double maxfirerate, int projectilespershot, double exploderadius, double minexplode, double jumpspread, double maxexplode)
+            : base(weaponname, DD, maxrange, maxInk, paintperfullshot, maxfirerate, projectilespershot)
         {
             explosionRadius = exploderadius;
             minimumExplodeDamage = minexplode;
@@ -25,20 +25,20 @@ namespace SplatoonWeaponKitMaker
         // methods
         public int CalculateMaxInk()
         {
-            float totalshots;
+            double totalshots;
             int totalshotsint;
             totalshots = 100 / inkMaxConsumption;
             totalshotsint = (int)totalshots;
             return totalshotsint;
         }
 
-        public float DirectTTK()
+        public double DirectTTK()
         {
             if (directDamage >= 100)
                 return 0;
             else
             {
-                float directTTK, shotstokill;
+                double directTTK, shotstokill;
                 int shotstokillint;
                 shotstokill = 100 / directDamage;
                 shotstokillint = (int)shotstokill + 1;
@@ -47,9 +47,9 @@ namespace SplatoonWeaponKitMaker
             }
         }
 
-        public float ExplodeTTK()
+        public double ExplodeTTK()
         {
-            float explodeTTK, shotstokill;
+            double explodeTTK, shotstokill;
             int shotstokillint;
             shotstokill = 100 / maxExplodeDamage;
             shotstokillint = (int)shotstokill + 1;
