@@ -7,14 +7,14 @@ namespace SplatoonWeaponKitMaker
 {
     internal class SplatBomb : SubWeapon
     {
-        protected float explosionTimer;
-        protected float innerExplosionRange;
-        protected float innerExplosionDamage;
-        protected float outerExplosionRange;
-        protected float outerExplosionDamage;
+        protected double explosionTimer;
+        protected double innerExplosionRange;
+        protected double innerExplosionDamage;
+        protected double outerExplosionRange;
+        protected double outerExplosionDamage;
 
         //constructor
-        public SplatBomb(string desc, float inkconsume, float throwrange, int maxink, bool surfacestick, bool collision, float explosiontimer, float innerrange, float innerdamage, float outerrange, float outerdamage)
+        public SplatBomb(string desc, double inkconsume, double throwrange, int maxink, bool surfacestick, bool collision, double explosiontimer, double innerrange, double innerdamage, double outerrange, double outerdamage)
             : base(desc, inkconsume, throwrange, maxink, surfacestick, collision)
         {
             explosionTimer = explosiontimer;

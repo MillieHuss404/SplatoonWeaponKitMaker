@@ -7,13 +7,13 @@ namespace SplatoonWeaponKitMaker
     internal class Trizooka : SpecialWeapon
     {
         protected int amountOfShots;
-        protected float directDamage;
-        protected float explosionDamage;
-        protected float explosionRadius;
+        protected double directDamage;
+        protected double explosionDamage;
+        protected double explosionRadius;
         protected int projectilesPerShot;
-        protected float inkPerExplosion;
+        protected double inkPerExplosion;
 
-        public Trizooka(string desc, float duration, bool canswimwith, bool isinvincible, int amountofshots, float directdamage, float explosiondamage, float explosionradius, int projectilespershot, float inkperexplosion)
+        public Trizooka(string desc, double duration, bool canswimwith, bool isinvincible, int amountofshots, double directdamage, double explosiondamage, double explosionradius, int projectilespershot, double inkperexplosion)
             : base(desc, duration, canswimwith, isinvincible)
         {
             amountOfShots = amountofshots;

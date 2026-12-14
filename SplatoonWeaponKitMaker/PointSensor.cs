@@ -6,12 +6,12 @@ namespace SplatoonWeaponKitMaker
 {
     internal class PointSensor : SubWeapon
     {
-        protected float activationRadius;
-        protected float bombLingerTime;
-        protected float locateTimer;
+        protected double activationRadius;
+        protected double bombLingerTime;
+        protected double locateTimer;
 
         //constructor
-        public PointSensor(string desc, float inkconsume, float throwrange, int maxink, bool surfacestick, bool collision, float activationradius, float bomblingertimer, float locatetimer)
+        public PointSensor(string desc, double inkconsume, double throwrange, int maxink, bool surfacestick, bool collision, double activationradius, double bomblingertimer, double locatetimer)
             : base(desc, inkconsume, throwrange, maxink, surfacestick, collision)
         {
             activationRadius = activationradius;

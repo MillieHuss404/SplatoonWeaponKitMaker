@@ -6,13 +6,13 @@ namespace SplatoonWeaponKitMaker
 {
     internal class BigBubbler : SpecialWeapon
     {
-        protected float shieldSize;
-        protected float shieldHealth;
-        protected float emitterDamageMultiplier;
+        protected double shieldSize;
+        protected double shieldHealth;
+        protected double emitterDamageMultiplier;
 
         //constructor
 
-        public BigBubbler(string desc, float duration, bool canswimwith, bool isinvincible, float shieldsize, float shieldhealth, float emitterdamage)
+        public BigBubbler(string desc, double duration, bool canswimwith, bool isinvincible, double shieldsize, double shieldhealth, double emitterdamage)
             : base(desc, duration, canswimwith, isinvincible)
         {
             shieldSize = shieldsize;

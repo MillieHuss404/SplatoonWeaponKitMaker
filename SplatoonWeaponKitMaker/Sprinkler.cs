@@ -7,13 +7,13 @@ namespace SplatoonWeaponKitMaker
     internal class Sprinkler : SubWeapon
     {
         //fields
-        protected float pelletSpraySpeed;
+        protected double pelletSpraySpeed;
         protected int pelletInk;
-        protected float pelletSprayRadius;
-        protected float maxHealth;
+        protected double pelletSprayRadius;
+        protected double maxHealth;
 
         // constructor
-        public Sprinkler(string desc, float inkconsume, float throwrange, int maxink, bool surfacestick, bool collision, float sprayspeed, int pelletink, float sprayradius, float health)
+        public Sprinkler(string desc, double inkconsume, double throwrange, int maxink, bool surfacestick, bool collision, double sprayspeed, int pelletink, double sprayradius, double health)
             : base(desc, inkconsume,throwrange,maxink,surfacestick,collision)
         {
             pelletSpraySpeed = sprayspeed;
