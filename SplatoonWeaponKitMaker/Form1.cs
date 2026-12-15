@@ -9,7 +9,7 @@ namespace SplatoonWeaponKitMaker
         private readonly List<SpecialWeapon> _specialWeapons;
         private readonly BindingList<WeaponKit> _createdKits = new();
 
-        
+
         public Form1(
             Dictionary<string, List<MainWeapon>> mainWeaponsByClass,
             List<SubWeapon> subWeapons,
@@ -62,7 +62,7 @@ namespace SplatoonWeaponKitMaker
         private void RefreshWeaponsForSelectedClass()
         {
             if (WeaponClassBox.SelectedItem is string selectedClass && _mainWeaponsByClass.TryGetValue(selectedClass, out var weapons))
-                {
+            {
                 WeaponSelectBox.DataSource = null;
                 WeaponSelectBox.DataSource = weapons;
                 WeaponSelectBox.DisplayMember = nameof(MainWeapon.weaponName);
@@ -114,7 +114,7 @@ namespace SplatoonWeaponKitMaker
 
         private void UpdateSpecialWeaponUI()
         {
-            if(SpecialWeaponSelectionBox.SelectedItem is not SpecialWeapon special)
+            if (SpecialWeaponSelectionBox.SelectedItem is not SpecialWeapon special)
             {
                 SubWeaponStatBox.Text = "-";
                 SubWeaponPictureBox.Image = null;
@@ -127,19 +127,19 @@ namespace SplatoonWeaponKitMaker
 
         private void CreateButton_Click(object? sender, EventArgs e)
         {
-            if(WeaponSelectBox.SelectedItem is not MainWeapon main || SubWeaponSelectionBox.SelectedItem is not SubWeapon sub || SpecialWeaponSelectionBox.SelectedItem is not SpecialWeapon special)
+            if (WeaponSelectBox.SelectedItem is not MainWeapon main || SubWeaponSelectionBox.SelectedItem is not SubWeapon sub || SpecialWeaponSelectionBox.SelectedItem is not SpecialWeapon special)
             {
                 MessageBox.Show("Select a main weapon, sub weapon, and special weapon first.");
                 return;
             }
 
-            if(string.IsNullOrWhiteSpace(KitNameTextBox.Text))
+            if (string.IsNullOrWhiteSpace(KitNameTextBox.Text))
             {
                 MessageBox.Show("Enter a weapon kit name first.");
                 return;
             }
 
-            if(!int.TryParse(PointsPerSpecialBox.Text.Trim(), out int pointsPerSpecial) || pointsPerSpecial <= 0)
+            if (!int.TryParse(PointsPerSpecialBox.Text.Trim(), out int pointsPerSpecial) || pointsPerSpecial <= 0)
             {
                 MessageBox.Show("Enter a valid positive number for Points Per Special.");
                 PointsPerSpecialBox.Focus();
@@ -153,7 +153,7 @@ namespace SplatoonWeaponKitMaker
         }
 
 
-       
+
 
         /*private void WeaponClassBox_SelectedIndexChanged(object? sender, EventArgs e)
         {
@@ -176,6 +176,11 @@ namespace SplatoonWeaponKitMaker
         }*/
 
         private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void MainWeaponStatBox_TextChanged(object sender, EventArgs e)
         {
 
         }

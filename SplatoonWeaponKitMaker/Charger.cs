@@ -98,8 +98,8 @@ namespace SplatoonWeaponKitMaker
                 $"Max Range: {maxRange} Units{Environment.NewLine}" +
                 $"Minimum Range: {minRange} Units" +
                 $"Ink Consumed Per Full Shot: {inkMaxConsumption}%{Environment.NewLine}" +
-                $"Full Shots Per Ink Tank: {CalculateMaxInk} {Environment.NewLine}" +
-                $"Tap Shots Per Ink Tank: {CalculateMinInk} {Environment.NewLine} " +
+                $"Full Shots Per Ink Tank: {CalculateMaxInk()} {Environment.NewLine}" +
+                $"Tap Shots Per Ink Tank: {CalculateMinInk()} {Environment.NewLine} " +
                 $"Paint Per Full Charge: {paintPerFullShot}p{Environment.NewLine}" +
                 $"Paint Per Tap Shot: {paintPerTapShot}p{Environment.NewLine}" +
                 $"Tap shot rate: {maxFireRate} second(s){Environment.NewLine}" +
@@ -107,9 +107,9 @@ namespace SplatoonWeaponKitMaker
                 $"Has Scope? {hasScope} {Environment.NewLine}" +
                 $"Can Charge Full Speed in Air? {chargeInAir} {Environment.NewLine}" +
                 $"Charge Hold Time: {chargeHoldTime} second(s) {Environment.NewLine}" +
-                $"Minimum Time To Kill: {MinimumTTK} second(s) {Environment.NewLine}" +
-                $"Maximum Time To Kill (Charge) : {MaximumTTKCharged} second(s) {Environment.NewLine}" +
-                $"Maximum Time To Kill (No Charge): {MaximumTTKNotCharged} second(s)";
+                $"Minimum Time To Kill: {MinimumTTK()} second(s) {Environment.NewLine}" +
+                $"Maximum Time To Kill (Charge) : {MaximumTTKCharged()} second(s) {Environment.NewLine}" +
+                $"Maximum Time To Kill (No Charge): {MaximumTTKNotCharged()} second(s)";
 
                 
 

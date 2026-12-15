@@ -6,7 +6,7 @@ namespace SplatoonWeaponKitMaker
 {
     public abstract class SpecialWeapon
     {
-        public string Name;
+        public string Name { get; protected set; }
         protected string Description;
         protected double Duration;
         protected bool canSwimWith;

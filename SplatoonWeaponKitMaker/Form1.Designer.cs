@@ -74,7 +74,6 @@
             SubWeaponPictureBox.Size = new Size(178, 151);
             SubWeaponPictureBox.TabIndex = 3;
             SubWeaponPictureBox.TabStop = false;
-        
             // 
             // MainWeaponPictureBox
             // 
@@ -118,26 +117,30 @@
             // 
             // MainWeaponStatBox
             // 
-            MainWeaponStatBox.Location = new Point(70, 292);
+            MainWeaponStatBox.Location = new Point(56, 289);
             MainWeaponStatBox.Multiline = true;
             MainWeaponStatBox.Name = "MainWeaponStatBox";
-            MainWeaponStatBox.Size = new Size(176, 132);
+            MainWeaponStatBox.ScrollBars = ScrollBars.Vertical;
+            MainWeaponStatBox.Size = new Size(208, 132);
             MainWeaponStatBox.TabIndex = 9;
+            MainWeaponStatBox.TextChanged += MainWeaponStatBox_TextChanged;
             // 
             // SubWeaponStatBox
             // 
-            SubWeaponStatBox.Location = new Point(294, 292);
+            SubWeaponStatBox.Location = new Point(279, 289);
             SubWeaponStatBox.Multiline = true;
             SubWeaponStatBox.Name = "SubWeaponStatBox";
-            SubWeaponStatBox.Size = new Size(176, 132);
+            SubWeaponStatBox.ScrollBars = ScrollBars.Vertical;
+            SubWeaponStatBox.Size = new Size(208, 132);
             SubWeaponStatBox.TabIndex = 10;
             // 
             // SpecialWeaponStatBox
             // 
-            SpecialWeaponStatBox.Location = new Point(511, 292);
+            SpecialWeaponStatBox.Location = new Point(496, 289);
             SpecialWeaponStatBox.Multiline = true;
             SpecialWeaponStatBox.Name = "SpecialWeaponStatBox";
-            SpecialWeaponStatBox.Size = new Size(176, 132);
+            SpecialWeaponStatBox.ScrollBars = ScrollBars.Vertical;
+            SpecialWeaponStatBox.Size = new Size(208, 132);
             SpecialWeaponStatBox.TabIndex = 11;
             // 
             // CreateButton
@@ -167,7 +170,6 @@
             PointsPerSpecialLabel.Size = new Size(173, 28);
             PointsPerSpecialLabel.TabIndex = 14;
             PointsPerSpecialLabel.Text = "Points Per Special: ";
-         
             // 
             // PointsPerSpecialBox
             // 

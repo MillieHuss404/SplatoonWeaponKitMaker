@@ -7,7 +7,7 @@ namespace SplatoonWeaponKitMaker
     public abstract class MainWeapon
     {
         // fields
-        public string weaponName;
+        public string weaponName { get; protected set; }
         protected double directDamage;
         protected double maxRange;
         protected double inkMaxConsumption;

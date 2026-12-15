@@ -6,7 +6,7 @@ namespace SplatoonWeaponKitMaker
 {
     public abstract class SubWeapon
     {
-        public string Name;
+        public string Name { get; protected set; }
         protected string Description;
         protected double inkConsupmtion;
         protected double throwRange;

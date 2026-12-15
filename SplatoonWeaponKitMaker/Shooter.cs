@@ -87,7 +87,7 @@ namespace SplatoonWeaponKitMaker
                 $"Minimum Damage: {minimumFallOffDamage} {Environment.NewLine}" +
                 $"Max Range: {maxRange} Units{Environment.NewLine}" +
                 $"Ink Consumed Per Shot: {inkMaxConsumption}%{Environment.NewLine}" +
-                $"Shots Per Ink Tank: {CalculateMaxInk} {Environment.NewLine}" +
+                $"Shots Per Ink Tank: {CalculateMaxInk()} {Environment.NewLine}" +
                 $"Paint Per Shot: {paintPerFullShot}p{Environment.NewLine}" +
                 $"Fire Rate: {maxFireRate} second(s){Environment.NewLine}" +
                 $"Burst Fire: {burstFire} {Environment.NewLine}" +
@@ -95,8 +95,8 @@ namespace SplatoonWeaponKitMaker
                 $"Time Between Bursts: {timeBetweenBurst} second(s) {Environment.NewLine}" +
                 $"Grounded Shot Spread: {shotSpread} degrees {Environment.NewLine}" +
                 $"Mid-Air Shot Spread: {jumpSpread} degrees {Environment.NewLine}" +
-                $"Minimum Time To Kill: {MinimumTTK} second(s) {Environment.NewLine}" +
-                $"Maximum Time To Kill: {MaximumTTK} second(s)";
+                $"Minimum Time To Kill: {MinimumTTK()} second(s) {Environment.NewLine}" +
+                $"Maximum Time To Kill: {MaximumTTK()} second(s)";
 
 
 
