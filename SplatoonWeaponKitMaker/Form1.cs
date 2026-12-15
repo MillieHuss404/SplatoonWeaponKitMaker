@@ -8,6 +8,7 @@ namespace SplatoonWeaponKitMaker
         private readonly List<SubWeapon> _subWeapons;
         private readonly List<SpecialWeapon> _specialWeapons;
         private readonly BindingList<WeaponKit> _createdKits = new();
+        private DataGridView _createdKitsGrid = null!;
         private static readonly IReadOnlyDictionary<string, string> WeaponImageFiles =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             {
@@ -40,6 +41,7 @@ namespace SplatoonWeaponKitMaker
         {
 
             InitializeComponent();
+            InitializeTabs();
             MainWeaponPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
             SubWeaponPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
             SpecialWeaponPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
@@ -75,8 +77,49 @@ namespace SplatoonWeaponKitMaker
             WeaponSelectBox.SelectedIndexChanged += WeaponSelectBox_SelectedIndexChanged;
             SubWeaponSelectionBox.SelectedIndexChanged += SubWeaponSelectionBox_SelectedIndexChanged;
             SpecialWeaponSelectionBox.SelectedIndexChanged += SpecialWeaponSelectionBox_SelectedIndexChanged;
-            CreateButton.Click += CreateButton_Click;
 
+        }
+
+        private void InitializeTabs()
+        {
+            Control[] creationControls = Controls.Cast<Control>().ToArray();
+            var tabControl = new TabControl
+            {
+                Dock = DockStyle.Fill,
+                Name = "MainTabControl"
+            };
+            var createKitTab = new TabPage("Create Kit")
+            {
+                Name = "CreateKitTab"
+            };
+            var createdKitsTab = new TabPage("Created Kits")
+            {
+                Name = "CreatedKitsTab"
+            };
+
+            _createdKitsGrid = new DataGridView
+            {
+                AllowUserToAddRows = false,
+                AllowUserToDeleteRows = false,
+                AutoGenerateColumns = false,
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                Dock = DockStyle.Fill,
+                MultiSelect = false,
+                ReadOnly = true,
+                RowHeadersVisible = false,
+                SelectionMode = DataGridViewSelectionMode.FullRowSelect
+            };
+            _createdKitsGrid.Columns.Add("KitName", "Kit Name");
+            _createdKitsGrid.Columns.Add("MainWeapon", "Main Weapon");
+            _createdKitsGrid.Columns.Add("SubWeapon", "Sub-Weapon");
+            _createdKitsGrid.Columns.Add("SpecialWeapon", "Special Weapon");
+            _createdKitsGrid.Columns.Add("PointsPerSpecial", "Points Per Special");
+
+            createKitTab.Controls.AddRange(creationControls);
+            createdKitsTab.Controls.Add(_createdKitsGrid);
+            tabControl.TabPages.Add(createKitTab);
+            tabControl.TabPages.Add(createdKitsTab);
+            Controls.Add(tabControl);
         }
 
         private void WeaponClassBox_SelectedIndexChanged(object? sender, EventArgs e)
@@ -201,8 +244,24 @@ namespace SplatoonWeaponKitMaker
             string kitName = KitNameTextBox.Text.Trim();
             var newKit = new WeaponKit(kitName, main, sub, special, pointsPerSpecial);
             _createdKits.Add(newKit);
+            RefreshCreatedKitsGrid();
 
             MessageBox.Show("Weapon Kit Created");
+        }
+
+        private void RefreshCreatedKitsGrid()
+        {
+            _createdKitsGrid.Rows.Clear();
+
+            foreach (WeaponKit kit in _createdKits)
+            {
+                _createdKitsGrid.Rows.Add(
+                    kit.KitName,
+                    kit.Main.weaponName,
+                    kit.Sub.Name,
+                    kit.Special.Name,
+                    kit.PointsPerSpecial);
+            }
         }
 
 
