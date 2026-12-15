@@ -61,7 +61,7 @@ namespace SplatoonWeaponKitMaker
 
         private void RefreshWeaponsForSelectedClass()
         {
-            if (WeaponClassBox.SelectedItem is string selectedClass && _mainWeaponsByClass.TryGetValue(selectedClass, out var weapons)
+            if (WeaponClassBox.SelectedItem is string selectedClass && _mainWeaponsByClass.TryGetValue(selectedClass, out var weapons))
                 {
                 WeaponSelectBox.DataSource = null;
                 WeaponSelectBox.DataSource = weapons;

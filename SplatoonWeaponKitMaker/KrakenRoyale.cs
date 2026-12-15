@@ -25,9 +25,19 @@ namespace SplatoonWeaponKitMaker
             chargeAttackDistance = chargedistance;
         }
 
-        public void PrintStats()
+        public override string PrintStats()
         {
-            // write with windows form;
+            return $"Name: {Name} {Environment.NewLine}" +
+                $"{Description} {Environment.NewLine}" +
+                $"Duration: {Duration} {Environment.NewLine}" +
+                $"Can Swim With? {canSwimWith} {Environment.NewLine}" +
+                $"Is It Invinciible? {isInvincible} {Environment.NewLine}" +
+                $"Jump Damage: {jumpAttackDamage} {Environment.NewLine}" +
+                $"Charge Damage: {chargeAttackDamage} {Environment.NewLine}" +
+                $"Movementt Speed: {swimSpeed} Units/Second {Environment.NewLine}" +
+                $"Charge Time: {chargeAttackTime} second(s) {Environment.NewLine}" +
+                $"Charge Speed: {chargeAttackSpeed} Units/Second {Environment.NewLine}" +
+                $"Charge Distnace: {chargeAttackDistance} Units";
         }
     }
 }

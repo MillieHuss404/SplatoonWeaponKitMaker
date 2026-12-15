@@ -22,9 +22,17 @@ namespace SplatoonWeaponKitMaker
             bubbleDamageMultiplier = bubbledamage;
         }
 
-        public void PrintStats()
+        public override string PrintStats()
         {
-            //will make with windows thing
+            return $"Name: {Name} {Environment.NewLine}" +
+                $"{Description} {Environment.NewLine}" +
+                $"Duration: {Duration} {Environment.NewLine}" +
+                $"Can Swim With? {canSwimWith} {Environment.NewLine}" +
+                $"Is It Invinciible? {isInvincible} {Environment.NewLine}" +
+                $"Shield Size: {shieldSize} Units {Environment.NewLine}" +
+                $"Sheild Health: {shieldHealth} {Environment.NewLine}" +
+                $"Emitter Damage Multiplier: {emitterDamageMultiplier}x {Environment.NewLine}" +
+                $"Bubble Damage Multiplier: {bubbleDamageMultiplier}x";
         }
     }
 }

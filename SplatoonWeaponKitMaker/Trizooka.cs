@@ -28,9 +28,21 @@ namespace SplatoonWeaponKitMaker
             inkPerExplosion = inkperexplosion;
         }
 
-        public void PrintStats()
+        public override string PrintStats()
         {
-            // code when making form
+            return $"Name: {Name} {Environment.NewLine}" +
+                $"{Description} {Environment.NewLine}" +
+                $"Duration: {Duration} {Environment.NewLine}" +
+                $"Can Swim With? {canSwimWith} {Environment.NewLine}" +
+                $"Is It Invinciible? {isInvincible} {Environment.NewLine}" +
+                $"Amount of Shots: {amountOfShots} {Environment.NewLine}" +
+                $"Direct Damage: {directDamage} {Environment.NewLine}" +
+                $"Inner Explosion Damage: {innerExplosionDamage} {Environment.NewLine}" +
+                $"Inner Explosion Raidus: {innerExplosionRadius} Units {Environment.NewLine}" +
+                $"Outer Explosion Damage: {outerExplosionDamage} {Environment.NewLine}" +
+                $"Outer Explosion Radius: {outerExplosionRadius} Units {Environment.NewLine}" +
+                $"Projectiles Per Shot: {projectilesPerShot} {Environment.NewLine}" +
+                $"Ink Per Explosion: {inkPerExplosion}p";
 
         }
     }

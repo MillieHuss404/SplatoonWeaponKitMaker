@@ -21,9 +21,18 @@ namespace SplatoonWeaponKitMaker
 
         //Methods
 
-        public void PrintStats()
+        public override string PrintStats()
         {
-            // make with windows form
+            return $"Name: {Name} {Environment.NewLine}" +
+                $"{Description} {Environment.NewLine}" +
+                $"Ink Consumption: {inkConsupmtion}% {Environment.NewLine}" +
+                $"Throw Range: {throwRange} units {Environment.NewLine}" +
+                $"Ink on Landing: {maxInk}p {Environment.NewLine}" +
+                $"Sticks to Surface? {sticksToSurface} {Environment.NewLine}" +
+                $"Explodes on Collision? {activateOnCollision} {Environment.NewLine}" +
+                $"Activation Raidus: {activationRadius} units {Environment.NewLine}" +
+                $"AOE Linger Timer: {bombLingerTime} second(s) {Environment.NewLine}" +
+                $"Location Effect Timer: {locateTimer} second(s)";
         }
     }
 }

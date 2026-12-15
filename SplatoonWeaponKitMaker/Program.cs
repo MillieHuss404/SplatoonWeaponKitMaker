@@ -39,7 +39,15 @@ namespace SplatoonWeaponKitMaker
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            Application.Run(new Form1(
+                new Dictionary<string, List<MainWeapon>>
+                {
+                    ["Shooters"] = new List<MainWeapon> { Splattershot, Gal96, H3Nozzlenose, Aerospray },
+                    ["Blasters"] = new List<MainWeapon> { Blaster1, RangeBlaster, ClashBlaster, RapidBlasterPro },
+                    ["Chargers"] = new List<MainWeapon> { SplatCharger, Eliter4KScope, Squiffer, Bamboozler14 }
+                },
+                new List<SubWeapon> { Splat_Bomb, Point_Sensor, Sprinkler1 },
+                new List<SpecialWeapon> { Trizooka1, Kraken_Royale, Big_Bubbler }));
 
 
         }
