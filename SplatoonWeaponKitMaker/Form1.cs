@@ -8,6 +8,28 @@ namespace SplatoonWeaponKitMaker
         private readonly List<SubWeapon> _subWeapons;
         private readonly List<SpecialWeapon> _specialWeapons;
         private readonly BindingList<WeaponKit> _createdKits = new();
+        private static readonly IReadOnlyDictionary<string, string> WeaponImageFiles =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["Splattershot"] = "SplattershotImage.png",
+                [".96 Gal"] = "96GalImage.png",
+                ["H-3 Nozzlenose"] = "H3NozzlenoseImage.png",
+                ["Aerospray"] = "AerosprayImage.png",
+                ["Blaster"] = "BlasterImage.png",
+                ["Range Blaster"] = "RangeBlasterImage.png",
+                ["Clash Blaster"] = "ClashBlasterImage.png",
+                ["Rapid Blaster Pro"] = "RapidBlasterProImage.png",
+                ["Splat Charger"] = "SplatChargerImage.png",
+                ["E-Liter 4k Scope"] = "Eliter4kScopeImage.png",
+                ["Squiffer"] = "SquifferImage.png",
+                ["Bamboozler 14"] = "BamboozlerImage.png",
+                ["Splat Bomb"] = "SplatBombImage.png",
+                ["Point Sensor"] = "PointSensorImage.png",
+                ["Sprinkler"] = "SprinklerImage.png",
+                ["Trizooka"] = "TrizookaImage.jpg",
+                ["Kraken Royale"] = "KrakenRoyaleImage.png",
+                ["Big Bubbler"] = "BigBubblerImage.jpg"
+            };
 
 
         public Form1(
@@ -18,6 +40,9 @@ namespace SplatoonWeaponKitMaker
         {
 
             InitializeComponent();
+            MainWeaponPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+            SubWeaponPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+            SpecialWeaponPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
             _mainWeaponsByClass = mainWeaponsByClass;
             _subWeapons = subWeapons;
             _specialWeapons = specialWeapons;
@@ -39,7 +64,7 @@ namespace SplatoonWeaponKitMaker
             SubWeaponSelectionBox.DisplayMember = nameof(SubWeapon.Name);
 
             SpecialWeaponSelectionBox.DataSource = _specialWeapons;
-            SubWeaponSelectionBox.DisplayMember = nameof(SpecialWeapon.Name);
+            SpecialWeaponSelectionBox.DisplayMember = nameof(SpecialWeapon.Name);
 
 
         }
@@ -83,11 +108,12 @@ namespace SplatoonWeaponKitMaker
             if (WeaponSelectBox.SelectedItem is not MainWeapon main)
             {
                 MainWeaponStatBox.Text = "-";
-                MainWeaponPictureBox.Image = null;
+                SetPicture(MainWeaponPictureBox, null);
                 return;
             }
 
             MainWeaponStatBox.Text = main.PrintStats();
+            SetPicture(MainWeaponPictureBox, main.weaponName);
         }
 
         private void SubWeaponSelectionBox_SelectedIndexChanged(object? sender, EventArgs e)
@@ -100,11 +126,12 @@ namespace SplatoonWeaponKitMaker
             if (SubWeaponSelectionBox.SelectedItem is not SubWeapon sub)
             {
                 SubWeaponStatBox.Text = "-";
-                SubWeaponPictureBox.Image = null;
+                SetPicture(SubWeaponPictureBox, null);
                 return;
             }
 
             SubWeaponStatBox.Text = sub.PrintStats();
+            SetPicture(SubWeaponPictureBox, sub.Name);
         }
 
         private void SpecialWeaponSelectionBox_SelectedIndexChanged(object? sender, EventArgs e)
@@ -116,12 +143,38 @@ namespace SplatoonWeaponKitMaker
         {
             if (SpecialWeaponSelectionBox.SelectedItem is not SpecialWeapon special)
             {
-                SubWeaponStatBox.Text = "-";
-                SubWeaponPictureBox.Image = null;
+                SpecialWeaponStatBox.Text = "-";
+                SetPicture(SpecialWeaponPictureBox, null);
                 return;
             }
 
             SpecialWeaponStatBox.Text = special.PrintStats();
+            SetPicture(SpecialWeaponPictureBox, special.Name);
+        }
+
+        private static void SetPicture(PictureBox pictureBox, string? weaponName)
+        {
+            Image? previousImage = pictureBox.Image;
+            pictureBox.Image = LoadWeaponImage(weaponName);
+            previousImage?.Dispose();
+        }
+
+        private static Image? LoadWeaponImage(string? weaponName)
+        {
+            if (weaponName is null || !WeaponImageFiles.TryGetValue(weaponName, out string? fileName))
+            {
+                return null;
+            }
+
+            string imagePath = Path.Combine(AppContext.BaseDirectory, "Images", fileName);
+            if (!File.Exists(imagePath))
+            {
+                return null;
+            }
+
+            using FileStream stream = File.OpenRead(imagePath);
+            using Image sourceImage = Image.FromStream(stream);
+            return new Bitmap(sourceImage);
         }
 
 
